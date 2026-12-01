@@ -14,7 +14,7 @@ jobs:
       - name: Failed step
 # | this vertical line is necessary whenever we are defining a multi line script
         run: |
-          # echo "I will fail"
-          # exit 1
+          echo "I will fail"
+          exit 1
       - name: Say goodbye
         run: echo "Goodbye!"

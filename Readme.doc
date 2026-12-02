@@ -12,3 +12,11 @@ Steps:
 	Define the actual script or GItHub Action that will be executed
 	Run sequentially bt default
 	![alt text](image.png)
+
+Workflow Events : 
+Trigeering workflows in mutiple ways
+There are many ways we can trigger GitHub workflows:
+https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+Repository event : Push,issues,pull,request, pull_request_review,fork
+Manual trigger: Triggered via the UI, vi an API call, From another workflow
+Schedule: RUns as a cron tab

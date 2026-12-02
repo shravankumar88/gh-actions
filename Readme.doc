@@ -20,3 +20,10 @@ https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-t
 Repository event : Push,issues,pull,request, pull_request_review,fork
 Manual trigger: Triggered via the UI, vi an API call, From another workflow
 Schedule: RUns as a cron tab
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '* /5 * * * *'
+  workflow_dispatch: # we need to trigger manually from UI

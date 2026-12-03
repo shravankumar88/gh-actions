@@ -9,9 +9,13 @@ name: 02 - Workflow Events
 #method3: We can customize 
 on:
   push:
+    branches:
+      - main
   pull_request:
+    branches:
+      - main
   schedule:
-    - cron: '*/5 * * * *' 
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     
 jobs:

@@ -27,3 +27,16 @@ on:
   schedule:
     - cron: '* /5 * * * *'
   workflow_dispatch: # we need to trigger manually from UI
+
+Step 3:
+Workflow Runners
+Vitrual servers that execute jobs from workflows
+Github-hosted(standard)
+  - Manged service -> Ospatching Sw updates will be takencare by Github
+  - A VM is scoped to a job:Steps share the Vm, but jobs don`t (by default, each job receives a celean VM instance)
+Self-hosted:
+  - Run workflows on(almost) any infrastuture like Linux,win,mac
+  - Full control over the VM infrastructure
+  - It`s not managed, meaning we need to take casre of OS patching, SW updates, among other ops tasks
+  - Can be added at the repository, origanzation, or enterprise level
+  - Jobs do not necessarily have to run on clean instances

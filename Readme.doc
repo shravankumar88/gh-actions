@@ -33,3 +33,16 @@ Workflow Runners
 Vitrual servers that execute jobs from workflows
   GitHub-Hosted Runners: Fully managed, ephemeral virtual machines maintained by GitHub. They provide strong isolation and zero maintenance overhead, making them secure for public repositories. However, because they run on shared infrastructure, workflows can experience variable execution times during peak hours due to resource contention ("noisy neighbor" effect) and job queuing.
   Self-Hosted Runners: Dedicated environments managed by our infrastructure team. They eliminate shared resource contention, avoid public runner queues, and allow custom hardware/software configurations. Because they reside within our private network and persist across runs, they require ongoing OS patching and strict access controls to prevent unauthorized lateral movement or data exposure—especially when handling external pull requests.
+
+Step 4:
+Actions:
+  Custom applications to perform complex, frequently repeated tasks
+  - Aviods repetive and extensive cmds
+      Prevents code duplication and reduces the chances of mistakes
+  - Can be configured via the with key-value pair
+      Enables great flexibility and reusability
+  - Can be combined with other steps
+      Can be used to encapsualte setup tasks before running other cmds
+  - We can create our own actions for public or private use
+      We are not restricted only to the actions available at the marketplace
+      

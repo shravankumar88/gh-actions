@@ -15,6 +15,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Show OS
+        shell: bash
         run: |
           echo "This job isrunning on an windows runner."
           echo "Runner Os: $RUNNER_OS"

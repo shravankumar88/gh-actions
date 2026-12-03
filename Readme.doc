@@ -31,12 +31,5 @@ on:
 Step 3:
 Workflow Runners
 Vitrual servers that execute jobs from workflows
-Github-hosted(standard)
-  - Manged service -> Ospatching Sw updates will be takencare by Github
-  - A VM is scoped to a job:Steps share the Vm, but jobs don`t (by default, each job receives a celean VM instance)
-Self-hosted:
-  - Run workflows on(almost) any infrastuture like Linux,win,mac
-  - Full control over the VM infrastructure
-  - It`s not managed, meaning we need to take casre of OS patching, SW updates, among other ops tasks
-  - Can be added at the repository, origanzation, or enterprise level
-  - Jobs do not necessarily have to run on clean instances
+  GitHub-Hosted Runners: Fully managed, ephemeral virtual machines maintained by GitHub. They provide strong isolation and zero maintenance overhead, making them secure for public repositories. However, because they run on shared infrastructure, workflows can experience variable execution times during peak hours due to resource contention ("noisy neighbor" effect) and job queuing.
+  Self-Hosted Runners: Dedicated environments managed by our infrastructure team. They eliminate shared resource contention, avoid public runner queues, and allow custom hardware/software configurations. Because they reside within our private network and persist across runs, they require ongoing OS patching and strict access controls to prevent unauthorized lateral movement or data exposure—especially when handling external pull requests.

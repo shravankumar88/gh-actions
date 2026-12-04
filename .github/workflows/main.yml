@@ -3,7 +3,7 @@ name: 01 - Building Blocks
 on: 
   push: # Whenever we push to remote repository we would like to execute them
     branches:
-      - test
+      - test9
 
 jobs:
   echo-hello:

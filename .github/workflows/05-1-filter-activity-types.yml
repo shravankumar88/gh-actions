@@ -6,10 +6,10 @@ on:
       - opened
       - synchronize
     branches:
-      - master
+      - test9
 
 jobs:
   echo:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Running whenever a PR is opened or synchronized And base branch is main"
+      - run: echo "Running whenever a PR is closed And base branch is main"

@@ -1,0 +1,15 @@
+name: 04 - Using Actions
+
+on:
+ push:
+  branches:
+    -main
+
+jobs:
+  buils:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+      - name: printing folders
+        run: ls

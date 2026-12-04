@@ -1,73 +1,104 @@
-Workflows:
-	Are defind at the repository level
-	Define which triggers actually start the workflow
-	Are composed of one or more jobs
-Jobs:
-	Are defined at the workflow level
-	Define in which exection env they are run
-	Are composed of one or mores teps
-	Run in parallel by default
-Steps:
-	Are defined at the job level
-	Define the actual script or GItHub Action that will be executed
-	Run sequentially bt default
-	![alt text](image.png)
+﻿GitHub Actions: Workflow Basics
 
-Workflow Events : 
-Trigeering workflows in mutiple ways
-There are many ways we can trigger GitHub workflows:
+1. Workflow Structure
+
+Workflows
+- Workflow files are YAML files stored in the repository's .github/workflows/ directory.
+- A workflow defines the events that trigger it and the jobs it runs.
+- A workflow contains one or more jobs.
+
+Jobs
+- Jobs are defined inside a workflow and run on a runner, such as ubuntu-latest.
+- A job contains steps, or it can call a reusable workflow.
+- Jobs run in parallel by default. Use needs when one job must wait for another.
+
+Steps
+- Steps are defined inside a job and run sequentially by default.
+- A step can run a shell command or use an action.
+
+Diagram: See the accompanying image.png in the same folder for a visual overview.
+
+
+2. Workflow Events
+
+An event is something that happens in a repository or on GitHub that can start a workflow. Common examples include:
+- Repository events: push, issues, pull_request, pull_request_review, and fork.
+- Manual trigger: workflow_dispatch can be started from the GitHub UI, API, or GitHub CLI.
+- Scheduled trigger: schedule uses a cron expression. Scheduled workflows use UTC and can be delayed during busy periods.
+- Workflow-to-workflow triggers include workflow_call for reusable workflows and workflow_run for reacting to another workflow's completion.
+
+See the GitHub Actions event reference:
 https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
-Repository event : Push,issues,pull,request, pull_request_review,fork
-Manual trigger: Triggered via the UI, vi an API call, From another workflow
-Schedule: RUns as a cron tab
+
+Example: trigger on a push, a pull request, a schedule, or a manual request.
 
 on:
   push:
   pull_request:
   schedule:
-    - cron: '* /5 * * * *'
-  workflow_dispatch: # we need to trigger manually from UI
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
 
-Step 3:
-Workflow Runners
-Vitrual servers that execute jobs from workflows
-  GitHub-Hosted Runners: Fully managed, ephemeral virtual machines maintained by GitHub. They provide strong isolation and zero maintenance overhead, making them secure for public repositories. However, because they run on shared infrastructure, workflows can experience variable execution times during peak hours due to resource contention ("noisy neighbor" effect) and job queuing.
-  Self-Hosted Runners: Dedicated environments managed by our infrastructure team. They eliminate shared resource contention, avoid public runner queues, and allow custom hardware/software configurations. Because they reside within our private network and persist across runs, they require ongoing OS patching and strict access controls to prevent unauthorized lateral movement or data exposure—especially when handling external pull requests.
+The cron expression shown runs every five minutes.
 
-Step 4:
-Actions:
-  Custom applications to perform complex, frequently repeated tasks
-  - Aviods repetive and extensive cmds
-      Prevents code duplication and reduces the chances of mistakes
-  - Can be configured via the with key-value pair
-      Enables great flexibility and reusability
-  - Can be combined with other steps
-      Can be used to encapsualte setup tasks before running other cmds
-  - We can create our own actions for public or private use
-      We are not restricted only to the actions available at the marketplace
-      
-Step 5: 
-Event Filters: AND condition
- Specify under which conditions a specific event triggers our workflow
- - Most triggers can be configured to specify when they should run
-  - on:
-      push:
-        branches:
-        branches_ignore
-        tags
-        tags_ignore
-        path.....
-  - if mutiple filters are specified, all of them must be satisfied for the workflow to run!
+3. Workflow Runners
 
-Activity Types: OR condition
-Specify which types of certain triggers execute our workflow
+A runner is the environment that executes a job. It can be a GitHub-hosted virtual machine or a machine managed by your organization.
 
-  example: pull_request event
-    like opened, synchronize, closed, assigned, labeled, edited
+GitHub-hosted runners
+- Managed by GitHub; each job normally receives a fresh virtual environment.
+- Require little maintenance and provide isolation between jobs.
+- Jobs may wait in a queue, and execution time can vary with available capacity.
 
-    on:
-      pull_request:
-      types: [opened, synchronize] OR 
-      branches: AND condition
-        - main
-        - 'releases/**'
+Self-hosted runners
+- Managed by your organization and can use custom hardware, software, or private network resources.
+- Require ongoing maintenance, including operating-system updates and access controls.
+- Persistent machines and workflows that run untrusted pull-request code require particular care to prevent exposure of secrets or internal resources.
+
+4. Actions
+
+Actions are reusable units that perform common tasks, such as checking out a repository or setting up Node.js. They can reduce repeated commands and help avoid copy-and-paste mistakes.
+- Actions are referenced with uses and may accept inputs configured with the with key.
+- Actions can be combined with shell-command steps in a job.
+- You can use actions from the Marketplace, another repository, or your own repository. Actions can be public or private, subject to repository access.
+
+Example: use an action to set up Node.js.
+
+- name: Set up Node.js
+  uses: actions/setup-node@v4
+  with:
+    node-version: '22'
+
+
+5. Event Filters and Activity Types
+
+Event filters
+Filters narrow the conditions under which an event starts a workflow. Depending on the event, filters can include branches, tags, or paths.
+- Use hyphenated names such as branches-ignore, tags-ignore, and paths-ignore.
+- Do not use branches and branches-ignore together for the same event. The same applies to paths and paths-ignore.
+- If more than one filter category is specified, all categories must match. For example, with branches and paths, the branch AND the changed file paths must match.
+- Multiple patterns within a branch filter are alternatives: a matching branch can satisfy the filter.
+
+Example: run on pushes to main when files under src/ change.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+
+
+Activity types
+Activity types select which kinds of an event trigger a workflow. If several types are listed, any one of them can trigger it (OR).
+
+Example: run when a pull request is opened or updated, if its target branch is main or starts with releases/.
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches:
+      - main
+      - 'releases/**'
+
+Here, types are OR alternatives, and branch patterns are OR alternatives. The event must satisfy both the selected activity type AND the branch filter.

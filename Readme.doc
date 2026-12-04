@@ -102,3 +102,20 @@ on:
       - 'releases/**'
 
 Here, types are OR alternatives, and branch patterns are OR alternatives. The event must satisfy both the selected activity type AND the branch filter.
+
+6. Workflow Contexts
+
+Access information about runs,variables,jobs and much more
+
+github provides mutiple sources of data in differnet contexts sothat we can esaily provide all th enecessary infromation to our workloads
+- github: Commit SHA, Event name, Ref of branch or tag triggering the workflow
+- env: Contains variable that have been dfined in a workflow, job or step.
+        CHnages based on which part of the workflow is executing
+- inputs: Contains input properties passed via he keyword WITH to an action,
+          to a reusable workflow, or to a manually triggered workflow
+-vars: Contains custom configuration varaibles set at the origanization,
+        repository and enviorment levels
+- secrets,matrix,needs,job.jobs,steps,strategy
+
+SYNTAX: ${{<context>}}
+

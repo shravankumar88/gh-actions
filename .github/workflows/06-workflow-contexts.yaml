@@ -1,0 +1,22 @@
+name: 06 - workflow Contexts
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    contexts:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Show the workflow context
+              run: |
+                echo "The workflow is running on branch: ${{ github.ref }}"
+                echo "The workflow is triggered by event: ${{ github.event_name }}"
+                echo "The workflow is running in repository: ${{ github.repository }}"
+                echo "The workflow is running in actor: ${{ github.actor }}"
+                echo "The workflow is running SHA: ${{ github.sha }}"
+                echo "The workflow is running run number: ${{ github.run_number }}"
+            - name: retrieve Variables
+              run: |
+                echo "The varaiable value: ${{ vars.MY_VAR }}"
+               

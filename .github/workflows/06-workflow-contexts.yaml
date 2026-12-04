@@ -1,9 +1,15 @@
 name: 06 - workflow Contexts
+run-name: 06 - Contexts | DEBUG - ${{ inputs.debug }}
+
 on:
     push:
         branches:
             - main
     workflow_dispatch:
+        inputs:
+            debug:
+                type: boolean
+                default: false
 
 jobs:
     contexts:
@@ -19,5 +25,5 @@ jobs:
                 echo "The workflow is running run number: ${{ github.run_number }}"
             - name: retrieve Variables
               run: |
-                echo "The varaiable value: ${{ vars.MY_VAR }}"
-               
+                echo "The variable value: ${{ vars.MY_VAR }}"
+                

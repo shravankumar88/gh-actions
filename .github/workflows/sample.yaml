@@ -1,0 +1,17 @@
+name: sample
+
+on:
+    push:
+        branches:
+            
+            - 'release/*'
+        paths-ignore:
+            - 'docs/**'
+            - 'tests/**'
+
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello World"

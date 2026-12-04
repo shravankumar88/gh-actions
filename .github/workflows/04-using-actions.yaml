@@ -3,7 +3,7 @@ name: 04 - Using Actions
 on:
  push:
   branches:
-    -main
+    - test9
   
 jobs:
   build:

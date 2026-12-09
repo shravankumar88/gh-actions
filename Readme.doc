@@ -119,3 +119,12 @@ github provides mutiple sources of data in differnet contexts sothat we can esai
 
 SYNTAX: ${{<context>}}
 
+7. Expressions
+use dynamic values and Expressions in your workflows
+Can be used to reference infromation from mutiple sources within the workflow
+SYNTAX: ${{ <expression> }}
+Can be any combination of:
+  - Literal Values: Strings, numbers,booleans,null.
+  - COntext values: Values passed via the many workflow contexts
+  - Funcations: Built-in funcations provided by Github Actions
+      - Support the use of fucntions and operators such as !,<,>,!=,&&,|| and many others.

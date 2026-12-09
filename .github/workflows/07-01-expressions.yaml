@@ -1,0 +1,20 @@
+name: my NPM workflow
+on: 
+    push:
+        branches:
+            - master
+    workflow_dispatch:
+jobs:
+    node-tests:
+        runs-on: ubuntu-latest
+        steps:
+            - if: ${{ github.event_name == 'push' }}
+              run:  
+                    echo "Triggered by a push event"
+                    echo "RUnning on ${{ github.ref_name }}"
+            - name: Use Node.js 18.x
+              uses: actions/setup-node@v3
+              with:
+                node-version: 18.x
+            - run: npm ci --ignore-scripts
+            - run: npm test
